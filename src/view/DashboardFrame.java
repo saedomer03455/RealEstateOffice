@@ -161,6 +161,11 @@ public class DashboardFrame extends javax.swing.JFrame {
         }
     });
 }
+  public void applyRole(String role) {
+    if (!role.equals("مدير")) {
+        jLabel8.setVisible(false);
+    }
+}
   private void loadUsers() {
         javax.swing.table.DefaultTableModel tm = (javax.swing.table.DefaultTableModel) tblUsers.getModel();
         tm.setRowCount(0);
@@ -233,6 +238,7 @@ spnContDate.setEditor(edCont);
 spnContDate.setComponentOrientation(java.awt.ComponentOrientation.LEFT_TO_RIGHT);
 loadRepClientCombo();
 loadRepAgentCombo();
+
 loadUsers();
 
     }
