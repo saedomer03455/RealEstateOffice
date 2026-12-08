@@ -53,6 +53,22 @@ public class DashboardFrame extends javax.swing.JFrame {
         });
 
     }}
+    private void refreshCounts() {
+    lblClientsCount.setText(String.valueOf(new ClientDAO().getAllClients().size()));
+    lblPropertiesCount.setText(String.valueOf(new PropertyDAO().getAllProperties().size()));
+    lblViewingsCount.setText(String.valueOf(new ViewingDAO().getAllViewings().size()));
+    jLabel19.setText(String.valueOf(new ContractDAO().getAllContracts().size()));
+}
+    private void makeCombosRTL(java.awt.Container c) {
+    for (java.awt.Component comp : c.getComponents()) {
+        if (comp instanceof javax.swing.JComboBox) {
+            comp.setComponentOrientation(java.awt.ComponentOrientation.RIGHT_TO_LEFT);
+        }
+        if (comp instanceof java.awt.Container) {
+            makeCombosRTL((java.awt.Container) comp);
+        }
+    }
+}
     private void loadProperties() {
     DefaultTableModel model = (DefaultTableModel) tblProperties.getModel();
     model.setRowCount(0);
@@ -214,6 +230,7 @@ for (javax.swing.JComboBox cb : combos) {
         setSize(800, 500);
         setLocationRelativeTo(null);
         setResizable(false);
+        makeCombosRTL(getContentPane());
         loadClients();
         lblClientsCount.setText(String.valueOf(new ClientDAO().getAllClients().size()));
         lblPropertiesCount.setText(String.valueOf(new PropertyDAO().getAllProperties().size()));
@@ -264,7 +281,6 @@ loadUsers();
         jLabel9 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
-        jLabel15 = new javax.swing.JLabel();
         lblClients = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         lblClientsCount = new javax.swing.JLabel();
@@ -361,6 +377,7 @@ loadUsers();
         lblRepClientType = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblRepClient = new javax.swing.JTable();
+        btnPrintRepClient = new javax.swing.JButton();
         repAgentPanel = new javax.swing.JPanel();
         cmbRepAgent = new javax.swing.JComboBox<>();
         btnRepAgent = new javax.swing.JButton();
@@ -370,6 +387,7 @@ loadUsers();
         lblRepAgentCommission = new javax.swing.JLabel();
         scrollRepAgent = new javax.swing.JScrollPane();
         tblRepAgent = new javax.swing.JTable();
+        btnPrintRepAgent = new javax.swing.JButton();
         repManagerPanel = new javax.swing.JPanel();
         btnRepManager = new javax.swing.JButton();
         lblMgrClients = new javax.swing.JLabel();
@@ -378,6 +396,7 @@ loadUsers();
         lblMgrContracts = new javax.swing.JLabel();
         lblMgrAmount = new javax.swing.JLabel();
         lblMgrCommission = new javax.swing.JLabel();
+        btnPrintRepManager = new javax.swing.JButton();
         settingsPanel = new javax.swing.JPanel();
         scorllUsers = new javax.swing.JScrollPane();
         tblUsers = new javax.swing.JTable();
@@ -538,9 +557,6 @@ loadUsers();
 
         jPanel9.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel15.setText("الرئيسية");
-        jPanel9.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(285, 33, 43, -1));
-
         lblClients.setBackground(new java.awt.Color(153, 153, 255));
         lblClients.setBorder(new javax.swing.border.MatteBorder(null));
 
@@ -578,6 +594,7 @@ loadUsers();
         jPanel9.add(lblClients, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 70, 130, -1));
 
         jPanel10.setBackground(new java.awt.Color(204, 255, 204));
+        jPanel10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel16.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -613,6 +630,7 @@ loadUsers();
         jPanel9.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 72, 141, -1));
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 204));
+        jPanel11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel17.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -648,6 +666,7 @@ loadUsers();
         jPanel9.add(jPanel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 290, -1, -1));
 
         jPanel12.setBackground(new java.awt.Color(153, 255, 255));
+        jPanel12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel18.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -793,9 +812,8 @@ loadUsers();
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtSearchClient, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 179, Short.MAX_VALUE)
                             .addComponent(jLabel40, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(cmbType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(cmbType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtAddress))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
@@ -839,7 +857,7 @@ loadUsers();
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel22)
                     .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
                 .addComponent(jLabel40)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -988,7 +1006,7 @@ loadUsers();
                     .addComponent(spnContDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel37)
                     .addComponent(cmbContType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnContAdd)
                     .addComponent(btnContEdit)
@@ -1048,12 +1066,15 @@ loadUsers();
         cmbViewStatus.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         cmbViewStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "مجدولة", "تمت", "ملغاة" }));
 
+        btnViewAdd.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnViewAdd.setText("إضافة");
         btnViewAdd.addActionListener(this::btnViewAddActionPerformed);
 
+        btnViewEdit.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnViewEdit.setText("تعديل");
         btnViewEdit.addActionListener(this::btnViewEditActionPerformed);
 
+        btnViewDelete.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnViewDelete.setText("حذف");
         btnViewDelete.addActionListener(this::btnViewDeleteActionPerformed);
 
@@ -1107,7 +1128,7 @@ loadUsers();
                     .addComponent(jLabel34)
                     .addComponent(cmbViewClient, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbViewStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnViewAdd)
                     .addComponent(btnViewEdit)
@@ -1278,25 +1299,29 @@ loadUsers();
                     .addComponent(jLabel30)
                     .addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnPropAdd)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnPropEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPropDelete)
-                    .addComponent(txtSearchProperty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel42, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jLabel42, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnPropAdd)
+                        .addComponent(btnPropDelete)
+                        .addComponent(txtSearchProperty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 266, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 268, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         jPanel2.add(jPanel6, "propertiesPanel");
 
+        btnRepClientTab.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnRepClientTab.setText("تقرير العميل");
         btnRepClientTab.addActionListener(this::btnRepClientTabActionPerformed);
 
+        btnRepAgentTab.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnRepAgentTab.setText("تقرير الوكيل");
         btnRepAgentTab.addActionListener(this::btnRepAgentTabActionPerformed);
 
+        btnRepManagerTab.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnRepManagerTab.setText("تقرير المدير");
         btnRepManagerTab.addActionListener(this::btnRepManagerTabActionPerformed);
 
@@ -1304,7 +1329,8 @@ loadUsers();
 
         repClientPanel.setBackground(new java.awt.Color(204, 255, 204));
 
-        btnRepClient.setText("عرض التقارير");
+        btnRepClient.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnRepClient.setText("عرض التقرير");
         btnRepClient.addActionListener(this::btnRepClientActionPerformed);
 
         lblRepClientName.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -1329,6 +1355,10 @@ loadUsers();
         ));
         jScrollPane3.setViewportView(tblRepClient);
 
+        btnPrintRepClient.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnPrintRepClient.setText("طباعة التقرير");
+        btnPrintRepClient.addActionListener(this::btnPrintRepClientActionPerformed);
+
         javax.swing.GroupLayout repClientPanelLayout = new javax.swing.GroupLayout(repClientPanel);
         repClientPanel.setLayout(repClientPanelLayout);
         repClientPanelLayout.setHorizontalGroup(
@@ -1342,16 +1372,20 @@ loadUsers();
                     .addGroup(repClientPanelLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(lblRepClientType, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, repClientPanelLayout.createSequentialGroup()
-                        .addGap(35, 35, 35)
-                        .addComponent(btnRepClient, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(cmbRepClient, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(repClientPanelLayout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(lblRepClientPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblRepClientName, javax.swing.GroupLayout.PREFERRED_SIZE, 258, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(repClientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, repClientPanelLayout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(btnPrintRepClient, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnRepClient)
+                                .addGap(18, 18, 18)
+                                .addComponent(cmbRepClient, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(repClientPanelLayout.createSequentialGroup()
+                                .addComponent(lblRepClientPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
+                                .addComponent(lblRepClientName, javax.swing.GroupLayout.PREFERRED_SIZE, 258, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addGap(39, 39, 39))
             .addGroup(repClientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, repClientPanelLayout.createSequentialGroup()
@@ -1365,7 +1399,8 @@ loadUsers();
                 .addGap(20, 20, 20)
                 .addGroup(repClientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmbRepClient, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRepClient))
+                    .addComponent(btnRepClient)
+                    .addComponent(btnPrintRepClient))
                 .addGap(18, 18, 18)
                 .addGroup(repClientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(lblRepClientName, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1378,14 +1413,15 @@ loadUsers();
                 .addGroup(repClientPanelLayout.createSequentialGroup()
                     .addGap(85, 85, 85)
                     .addComponent(lblRepClientName1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(261, Short.MAX_VALUE)))
+                    .addContainerGap(262, Short.MAX_VALUE)))
         );
 
         repCards.add(repClientPanel, "repClient");
 
         repAgentPanel.setBackground(new java.awt.Color(255, 255, 204));
 
-        btnRepAgent.setText("عرض التقارير");
+        btnRepAgent.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnRepAgent.setText("عرض التقرير");
         btnRepAgent.addActionListener(this::btnRepAgentActionPerformed);
 
         lblRepAgentName.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -1413,6 +1449,10 @@ loadUsers();
         ));
         scrollRepAgent.setViewportView(tblRepAgent);
 
+        btnPrintRepAgent.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnPrintRepAgent.setText("طباعة التقرير");
+        btnPrintRepAgent.addActionListener(this::btnPrintRepAgentActionPerformed);
+
         javax.swing.GroupLayout repAgentPanelLayout = new javax.swing.GroupLayout(repAgentPanel);
         repAgentPanel.setLayout(repAgentPanelLayout);
         repAgentPanelLayout.setHorizontalGroup(
@@ -1422,10 +1462,12 @@ loadUsers();
                 .addComponent(scrollRepAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 477, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(102, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, repAgentPanelLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(76, Short.MAX_VALUE)
                 .addGroup(repAgentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(repAgentPanelLayout.createSequentialGroup()
-                        .addComponent(btnRepAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnPrintRepAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(30, 30, 30)
+                        .addComponent(btnRepAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(41, 41, 41)
                         .addComponent(cmbRepAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(repAgentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -1446,7 +1488,8 @@ loadUsers();
                 .addContainerGap()
                 .addGroup(repAgentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmbRepAgent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRepAgent))
+                    .addComponent(btnRepAgent)
+                    .addComponent(btnPrintRepAgent))
                 .addGap(18, 18, 18)
                 .addGroup(repAgentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblRepAgentName, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1486,16 +1529,23 @@ loadUsers();
         lblMgrCommission.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblMgrCommission.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
+        btnPrintRepManager.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnPrintRepManager.setText("طباعة التقرير");
+        btnPrintRepManager.addActionListener(this::btnPrintRepManagerActionPerformed);
+
         javax.swing.GroupLayout repManagerPanelLayout = new javax.swing.GroupLayout(repManagerPanel);
         repManagerPanel.setLayout(repManagerPanelLayout);
         repManagerPanelLayout.setHorizontalGroup(
             repManagerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(repManagerPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnRepManager, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, repManagerPanelLayout.createSequentialGroup()
-                .addContainerGap(353, Short.MAX_VALUE)
+                .addGroup(repManagerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(repManagerPanelLayout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addComponent(btnPrintRepManager, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(repManagerPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnRepManager, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 185, Short.MAX_VALUE)
                 .addGroup(repManagerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lblMgrClients, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblMgrProperties, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1509,7 +1559,9 @@ loadUsers();
             repManagerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, repManagerPanelLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(lblMgrClients, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(repManagerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblMgrClients, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnPrintRepManager))
                 .addGap(18, 18, 18)
                 .addComponent(lblMgrProperties, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -1520,7 +1572,7 @@ loadUsers();
                 .addComponent(lblMgrAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblMgrCommission, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
                 .addComponent(btnRepManager)
                 .addContainerGap())
         );
@@ -1539,7 +1591,7 @@ loadUsers();
                         .addComponent(btnRepManagerTab, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnRepAgentTab, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(64, 64, 64)
+                        .addGap(98, 98, 98)
                         .addComponent(btnRepClientTab, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(31, 31, 31))
         );
@@ -1766,6 +1818,7 @@ loadUsers();
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         // TODO add your handling code here:
+        refreshCounts();
         CardLayout cl =(CardLayout)jPanel2.getLayout();
         cl.show(jPanel2,"homePanel");
     }//GEN-LAST:event_jLabel1MouseClicked
@@ -2415,6 +2468,250 @@ if (text.isEmpty()) {
 }
     }//GEN-LAST:event_txtSearchPropertyKeyReleased
 
+    private void btnPrintRepClientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintRepClientActionPerformed
+        // TODO add your handling code here:
+        if (tblRepClient.getRowCount() == 0) {
+    javax.swing.JOptionPane.showMessageDialog(this, "اعرض التقرير أولاً قبل الطباعة");
+    return;
+}
+
+// 1) رقم العميل من الـ ComboBox ثم بياناته من قاعدة البيانات
+String sel = cmbRepClient.getSelectedItem().toString();
+int id = Integer.parseInt(sel.split("-")[0].trim());
+model.Client client = null;
+for (model.Client c : new database.ClientDAO().getAllClients()) {
+    if (c.getId() == id) { client = c; break; }
+}
+if (client == null) {
+    javax.swing.JOptionPane.showMessageDialog(this, "لم يتم العثور على العميل");
+    return;
+}
+
+final String[] info = {
+    "الاسم: " + client.getName(),
+    "رقم الهاتف: " + client.getPhone(),
+    "البريد الإلكتروني: " + client.getEmail(),
+    "العنوان: " + client.getAddress(),
+    "نوع العميل: " + client.getClientType(),
+    "تاريخ التقرير: " + java.time.LocalDate.now()
+};
+
+// 2) رسم الصفحة
+java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
+job.setPrintable((g, pf, page) -> {
+    if (page > 0) return java.awt.print.Printable.NO_SUCH_PAGE;
+
+    java.awt.Graphics2D g2 = (java.awt.Graphics2D) g;
+    g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                        java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+    g2.translate(pf.getImageableX(), pf.getImageableY());
+    int w = (int) pf.getImageableWidth();
+    int h = (int) pf.getImageableHeight();
+    int margin = 20;
+
+    // إطار الصفحة
+    g2.setStroke(new java.awt.BasicStroke(2f));
+    g2.setColor(new java.awt.Color(15, 40, 90));
+    g2.drawRect(1, 1, w - 2, h - 2);
+
+    // العنوان
+    int y = 45;
+    g2.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 22));
+    String title = "تقرير العميل";
+    g2.drawString(title, (w - g2.getFontMetrics().stringWidth(title)) / 2, y);
+    y += 15;
+    g2.drawLine(margin, y, w - margin, y);
+    y += 25;
+
+    // صندوق بيانات العميل
+    int lineH = 24;
+    int boxTop = y;
+    int boxH = info.length * lineH + 20;
+    g2.setColor(new java.awt.Color(240, 243, 248));
+    g2.fillRoundRect(margin, boxTop, w - margin * 2, boxH, 15, 15);
+    g2.setColor(new java.awt.Color(15, 40, 90));
+    g2.setStroke(new java.awt.BasicStroke(1.2f));
+    g2.drawRoundRect(margin, boxTop, w - margin * 2, boxH, 15, 15);
+
+    g2.setColor(java.awt.Color.BLACK);
+    g2.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 14));
+    y = boxTop + 28;
+    for (String line : info) {
+        g2.drawString(line, w - margin - 15 - g2.getFontMetrics().stringWidth(line), y);
+        y += lineH;
+    }
+    y = boxTop + boxH + 35;
+
+    // عنوان الجدول
+    g2.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 15));
+    g2.setColor(new java.awt.Color(15, 40, 90));
+    String t2 = "العقود";
+    g2.drawString(t2, w - margin - 5 - g2.getFontMetrics().stringWidth(t2), y);
+    y += 12;
+
+    // الجدول من اليمين مع إطار
+    javax.swing.table.JTableHeader th = tblRepClient.getTableHeader();
+    int tableW = tblRepClient.getWidth();
+    int tableH = th.getHeight() + tblRepClient.getHeight();
+    double scale = Math.min(1.0, (double) (w - margin * 2) / tableW);
+
+    g2.translate(w - margin - tableW * scale, y);
+    g2.scale(scale, scale);
+    th.printAll(g2);
+    g2.translate(0, th.getHeight());
+    tblRepClient.printAll(g2);
+    g2.translate(0, -th.getHeight());
+
+    g2.setColor(new java.awt.Color(15, 40, 90));
+    g2.setStroke(new java.awt.BasicStroke(1.5f));
+    g2.drawRect(0, 0, tableW - 1, tableH);
+
+    return java.awt.print.Printable.PAGE_EXISTS;
+});
+
+if (job.printDialog()) {
+    try {
+        job.print();
+    } catch (java.awt.print.PrinterException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "خطأ في الطباعة: " + e.getMessage());
+    }
+}
+    }//GEN-LAST:event_btnPrintRepClientActionPerformed
+
+    private void btnPrintRepAgentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintRepAgentActionPerformed
+        // TODO add your handling code here:
+       if (tblRepAgent.getRowCount() == 0) {
+    javax.swing.JOptionPane.showMessageDialog(this, "اعرض التقرير أولاً قبل الطباعة");
+    return;
+}
+String sel = cmbRepAgent.getSelectedItem().toString();
+int id = Integer.parseInt(sel.split("-")[0].trim());
+model.User agent = null;
+for (model.User u : new database.UserDAO().getAllUsers()) {
+    if (u.getId() == id) { agent = u; break; }
+}
+if (agent == null) return;
+
+String[] info = {
+    "اسم الوكيل: " + agent.getName(),
+    "رقم الهاتف: " + agent.getPhone(),
+    "البريد الإلكتروني: " + agent.getEmail(),
+    lblRepAgentContracts.getText(),
+    lblRepAgentCommission.getText(),
+    "تاريخ التقرير: " + java.time.LocalDate.now()
+};
+printReport("تقرير الوكيل", info, tblRepAgent, "عقود الوكيل"); 
+    }//GEN-LAST:event_btnPrintRepAgentActionPerformed
+
+    private void btnPrintRepManagerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintRepManagerActionPerformed
+        // TODO add your handling code here:
+        java.util.List<javax.swing.JLabel> labels = new java.util.ArrayList<>();
+for (java.awt.Component comp : repManagerPanel.getComponents()) {
+    if (comp instanceof javax.swing.JLabel) {
+        javax.swing.JLabel lbl = (javax.swing.JLabel) comp;
+        if (!lbl.getText().trim().isEmpty()) {
+            labels.add(lbl);
+        }
+    }
+}
+
+if (labels.isEmpty()) {
+    javax.swing.JOptionPane.showMessageDialog(this, "اعرض التقرير أولاً قبل الطباعة");
+    return;
+}
+
+// نرتبها من الأعلى للأسفل حسب مكانها في الشاشة
+labels.sort((a, b) -> Integer.compare(a.getY(), b.getY()));
+
+String[] info = new String[labels.size() + 1];
+for (int i = 0; i < labels.size(); i++) {
+    info[i] = labels.get(i).getText();
+}
+info[labels.size()] = "تاريخ التقرير: " + java.time.LocalDate.now();
+
+printReport("تقرير المدير", info, null, "");
+    }//GEN-LAST:event_btnPrintRepManagerActionPerformed
+private void printReport(String title, String[] info, javax.swing.JTable table, String tableTitle) {
+    java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
+    job.setPrintable((g, pf, page) -> {
+        if (page > 0) return java.awt.print.Printable.NO_SUCH_PAGE;
+
+        java.awt.Graphics2D g2 = (java.awt.Graphics2D) g;
+        g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                            java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.translate(pf.getImageableX(), pf.getImageableY());
+        int w = (int) pf.getImageableWidth();
+        int h = (int) pf.getImageableHeight();
+        int margin = 20;
+        java.awt.Color blue = new java.awt.Color(15, 40, 90);
+
+        // إطار الصفحة
+        g2.setStroke(new java.awt.BasicStroke(2f));
+        g2.setColor(blue);
+        g2.drawRect(1, 1, w - 2, h - 2);
+
+        // العنوان
+        int y = 45;
+        g2.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 22));
+        g2.drawString(title, (w - g2.getFontMetrics().stringWidth(title)) / 2, y);
+        y += 15;
+        g2.drawLine(margin, y, w - margin, y);
+        y += 25;
+
+        // صندوق البيانات
+        int lineH = 24;
+        int boxTop = y;
+        int boxH = info.length * lineH + 20;
+        g2.setColor(new java.awt.Color(240, 243, 248));
+        g2.fillRoundRect(margin, boxTop, w - margin * 2, boxH, 15, 15);
+        g2.setColor(blue);
+        g2.setStroke(new java.awt.BasicStroke(1.2f));
+        g2.drawRoundRect(margin, boxTop, w - margin * 2, boxH, 15, 15);
+
+        g2.setColor(java.awt.Color.BLACK);
+        g2.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 14));
+        y = boxTop + 28;
+        for (String line : info) {
+            g2.drawString(line, w - margin - 15 - g2.getFontMetrics().stringWidth(line), y);
+            y += lineH;
+        }
+        y = boxTop + boxH + 35;
+
+        // الجدول (فقط إذا أرسلنا جدولاً)
+        if (table != null) {
+            g2.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 15));
+            g2.setColor(blue);
+            g2.drawString(tableTitle, w - margin - 5 - g2.getFontMetrics().stringWidth(tableTitle), y);
+            y += 12;
+
+            javax.swing.table.JTableHeader th = table.getTableHeader();
+            int tableW = table.getWidth();
+            int tableH = th.getHeight() + table.getHeight();
+            double scale = Math.min(1.0, (double) (w - margin * 2) / tableW);
+
+            g2.translate(w - margin - tableW * scale, y);
+            g2.scale(scale, scale);
+            th.printAll(g2);
+            g2.translate(0, th.getHeight());
+            table.printAll(g2);
+            g2.translate(0, -th.getHeight());
+
+            g2.setColor(blue);
+            g2.setStroke(new java.awt.BasicStroke(1.5f));
+            g2.drawRect(0, 0, tableW - 1, tableH);
+        }
+
+        return java.awt.print.Printable.PAGE_EXISTS;
+    });
+
+    if (job.printDialog()) {
+        try {
+            job.print();
+        } catch (java.awt.print.PrinterException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "خطأ في الطباعة: " + e.getMessage());
+        }
+    }
+}
     /**
      * @param args the command line arguments
      */
@@ -2439,6 +2736,7 @@ if (text.isEmpty()) {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new DashboardFrame().setVisible(true));
     }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
@@ -2447,6 +2745,9 @@ if (text.isEmpty()) {
     private javax.swing.JButton btnContEdit;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnPrintRepAgent;
+    private javax.swing.JButton btnPrintRepClient;
+    private javax.swing.JButton btnPrintRepManager;
     private javax.swing.JButton btnPropAdd;
     private javax.swing.JButton btnPropDelete;
     private javax.swing.JButton btnPropEdit;
@@ -2479,7 +2780,6 @@ if (text.isEmpty()) {
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
