@@ -2829,7 +2829,7 @@ if (name.isEmpty() || phone.isEmpty()) {
     JOptionPane.showMessageDialog(this, "اكتب الاسم والهاتف");
     return;
 }
-new database.UserDAO().save(new model.User(0, name, phone, email), "Agent");
+new database.UserDAO().save(new model.Agent(0, name, phone, email), "Agent");
 loadAgents();
 loadPropAgents();
 loadRepAgentCombo();
@@ -2857,7 +2857,7 @@ if (row == -1) {
     return;
 }
 int id = Integer.parseInt(tblAgents.getValueAt(row, 0).toString());
-new database.UserDAO().update(new model.User(id,
+new database.UserDAO().update(new model.Agent(id,
         txtAgentName.getText().trim(),
         txtAgentPhone.getText().trim(),
         txtAgentEmail.getText().trim()));

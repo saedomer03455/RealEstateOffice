@@ -14,5 +14,8 @@ public class Employee extends User {
         super(id, name, phone, email);
     }
     
-    
+    @Override
+public String getRoleName() {
+    return "موظف";
+}
 }

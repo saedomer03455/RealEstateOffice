@@ -8,7 +8,7 @@ package model;
  *
  * @author pc-world
  */
-public class Contract {
+public class Contract implements Reportable {
     private int contractId;
     private int propertyId;
     private int clientId;
@@ -93,5 +93,8 @@ public class Contract {
         return amount;
     }
     
-    
+   @Override
+public String getSummary() {
+    return "عقد رقم " + contractId + " - " + type + " - عقار " + propertyId + " - عميل " + clientId + " - المبلغ: " + amount;
+} 
 }

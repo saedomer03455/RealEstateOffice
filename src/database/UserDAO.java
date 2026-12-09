@@ -35,7 +35,7 @@ public List<User> getAllUsers() {
          PreparedStatement stmt = conn.prepareStatement(sql);
          ResultSet rs = stmt.executeQuery()) {
         while (rs.next()) {
-            User u = new User(
+            User u = new model.Agent(
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getString("phone"),
@@ -54,7 +54,7 @@ public List<User> getAgents() {
          PreparedStatement ps = con.prepareStatement(sql);
          ResultSet rs = ps.executeQuery()) {
         while (rs.next()) {
-            list.add(new User(
+            list.add(new model.Agent(
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getString("phone"),

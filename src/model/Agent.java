@@ -15,6 +15,9 @@ public class Agent extends User{
         super(id, name, phone, email);
         this.licenseNumber = licenseNumber;
     }
+    public Agent(int id, String name, String phone, String email) {
+    super(id, name, phone, email);
+}
 
     public void setLicenseNumber(String licenseNumber) {
         this.licenseNumber = licenseNumber;
@@ -24,5 +27,8 @@ public class Agent extends User{
         return licenseNumber;
     }
     
-    
+    @Override
+public String getRoleName() {
+    return "وكيل";
+}
 }

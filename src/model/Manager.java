@@ -23,5 +23,8 @@ public class Manager extends User{
     public String getDepartment() {
         return department;
     }
-    
+    @Override
+public String getRoleName() {
+    return "مدير";
+}
 }

@@ -5,10 +5,12 @@
 package model;
 
 /**
+ * الكلاس الأب لكل الأشخاص في النظام (وكيل، مدير، موظف، عميل).
+ * كلاس abstract، فما ينفعش ناخذوا منه object مباشرة.
  *
- * @author pc-world
+ * @author Saed
  */
-public class User {
+public abstract class User {
     private int id;
     private String name;
     private String phone;
@@ -52,5 +54,12 @@ public class User {
         this.phone = phone;
         this.email = email;
     }
+    /**
+ * ترجّع صفة الشخص في النظام.
+ * كل كلاس ابن يكتبها بطريقته (Overriding).
+ *
+ * @return صفة الشخص مثل: وكيل، مدير، موظف، عميل
+ */
+    public abstract String getRoleName();
     
 }

@@ -8,7 +8,7 @@ package model;
  *
  * @author pc-world
  */
-public class Property {
+public class Property  implements Reportable {
     private int id;
     private String address;
     private String type;
@@ -105,5 +105,9 @@ public class Property {
         this.agentId = agentId;
         
     }
+    @Override
+public String getSummary() {
+    return "عقار رقم " + id + " - " + type + " - " + address + " - " + status + " - السعر: " + price;
+}
     
 }

@@ -33,5 +33,8 @@ public class Client extends User {
     public String getClientType() {
         return clientType;
     }
-    
+    @Override
+public String getRoleName() {
+    return "عميل";
+}
 }
