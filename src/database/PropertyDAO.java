@@ -68,7 +68,7 @@ public class PropertyDAO {
 }
 
 public void update(Property p) {
-    String sql = "UPDATE properties SET address=?, type=?, area=?, price=?, status=?, location=? WHERE id=?";
+    String sql = "UPDATE properties SET address=?, type=?, area=?, price=?, status=?, location=?, agent_id=? WHERE id=?";
     try (Connection con = DBConnection.getConnection();
          PreparedStatement ps = con.prepareStatement(sql)) {
         ps.setString(1, p.getAddress());
@@ -77,7 +77,29 @@ public void update(Property p) {
         ps.setDouble(4, p.getPrice());
         ps.setString(5, p.getStatus());
         ps.setString(6, p.getLocation());
-        ps.setInt(7, p.getId());
+        ps.setInt(7, p.getAgentId());
+        ps.setInt(8, p.getId());
+        ps.executeUpdate();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+public void updateStatus(int propertyId, String status) {
+    String sql = "UPDATE properties SET status = ? WHERE id = ?";
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+        ps.setString(1, status);
+        ps.setInt(2, propertyId);
+        ps.executeUpdate();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+public void incrementViewings(int propertyId) {
+    String sql = "UPDATE properties SET viewings_count = viewings_count + 1 WHERE id = ?";
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+        ps.setInt(1, propertyId);
         ps.executeUpdate();
     } catch (Exception e) {
         e.printStackTrace();
