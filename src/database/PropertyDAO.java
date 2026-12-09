@@ -11,8 +11,9 @@ import java.util.List;
 import model.Property;
 
 /**
- *
- * @author pc-world
+ * عمليات قاعدة البيانات على جدول العقارات (properties):
+ * إضافة، عرض، تعديل، حذف، وتغيير حالة العقار.
+ * @author Saed
  */
 public class PropertyDAO {
     public void save(Property property) {

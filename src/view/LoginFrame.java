@@ -10,8 +10,9 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 /**
- *
- * @author pc-world
+ * شاشة الدخول للنظام: تتحقق من اسم المستخدم وكلمة السر عن طريق AppUserDAO،
+ * وتفتح لوحة التحكم حسب صفة المستخدم (مدير أو موظف).
+ * @author Saed
  */
 public class LoginFrame extends javax.swing.JFrame {
     

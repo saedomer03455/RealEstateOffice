@@ -6,8 +6,8 @@ package database;
 import model.User;
 import java.util.List;
 /**
- *
- * @author pc-world
+ * كلاس تجربة للتأكد أن UserDAO يخدم صح مع قاعدة البيانات.
+ * @author Saed
  */
 public class TestUserDAO {
     public static void main(String[] args) {

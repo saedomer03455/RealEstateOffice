@@ -10,8 +10,9 @@ import java.util.ArrayList;
 import java.sql.ResultSet;
 import model.Client;
 /**
- *
- * @author pc-world
+ * عمليات قاعدة البيانات على جدول العملاء (clients):
+ * إضافة، عرض، تعديل، حذف.
+ * @author Saed
  */
 public class ClientDAO{
     public void save(Client client){

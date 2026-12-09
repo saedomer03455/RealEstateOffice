@@ -19,8 +19,9 @@ import javax.swing.table.DefaultTableModel;
 import model.User;
 
 /**
- *
- * @author pc-world
+ * لوحة التحكم الرئيسية للنظام: فيها صفحات العملاء والعقارات والمعاينات
+ * والعقود والتقارير والإعدادات، وكل صفحة فيها إضافة وتعديل وحذف وبحث.
+ * @author Saed
  */
 public class DashboardFrame extends javax.swing.JFrame {
     

@@ -5,8 +5,8 @@
 package model;
 
 /**
- *
- * @author pc-world
+ * يمثل حجز معاينة لعقار من طرف عميل مع وكيل.
+ * @author Saed
  */
 public class Viewing {
     private int viewingId;

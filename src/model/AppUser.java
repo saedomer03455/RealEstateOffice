@@ -1,4 +1,8 @@
 package model;
+/**
+ * يمثل مستخدم البرنامج (اسم مستخدم، كلمة سر، صفة) للدخول للنظام.
+ * @author Saed
+ */
 
 public class AppUser {
 

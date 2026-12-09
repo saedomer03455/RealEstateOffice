@@ -5,8 +5,8 @@
 package realestateoffice;
 
 /**
- *
- * @author pc-world
+ * الكلاس الرئيسي للمشروع، نقطة البداية لتشغيل نظام مكتب العقارات.
+ * @author Saed
  */
 public class RealEstateOffice {
 
@@ -15,6 +15,7 @@ public class RealEstateOffice {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        new view.LoginFrame().setVisible(true);
     }
     
 }

@@ -5,8 +5,8 @@
 package model;
 
 /**
- *
- * @author pc-world
+ * يمثل موظف المكتب. يورث من User.
+ * @author Saed
  */
 public class Employee extends User {
 

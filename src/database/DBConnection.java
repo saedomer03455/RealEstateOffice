@@ -6,8 +6,8 @@ package database;
 import java.sql.Connection;
 import java.sql.DriverManager;
 /**
- *
- * @author pc-world
+ * مسؤول عن الاتصال بقاعدة البيانات MySQL (real_estate_db).
+ * @author Saed
  */
 public class DBConnection {
   private static final String URL ="jdbc:mysql://localhost:3306/real_estate_db";

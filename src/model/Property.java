@@ -5,8 +5,9 @@
 package model;
 
 /**
- *
- * @author pc-world
+ * يمثل العقار: العنوان، النوع، المساحة، السعر، الحالة، الموقع.
+ * يطبّق الواجهة Reportable.
+ * @author Saed
  */
 public class Property  implements Reportable {
     private int id;

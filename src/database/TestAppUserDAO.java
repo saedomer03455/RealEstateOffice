@@ -1,4 +1,8 @@
 package database;
+/**
+ * كلاس تجربة للتأكد أن AppUserDAO يخدم صح مع قاعدة البيانات.
+ * @author Saed
+ */
 
 import model.AppUser;
 

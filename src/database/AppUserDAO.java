@@ -1,4 +1,9 @@
 package database;
+/**
+ * عمليات قاعدة البيانات الخاصة بحسابات الدخول للبرنامج:
+ * التحقق من اسم المستخدم وكلمة السر.
+ * @author Saed
+ */
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

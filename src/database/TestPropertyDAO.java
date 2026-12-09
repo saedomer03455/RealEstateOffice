@@ -6,8 +6,8 @@ package database;
 import model.Property;
 
 /**
- *
- * @author pc-world
+ * كلاس تجربة للتأكد أن PropertyDAO يخدم صح مع قاعدة البيانات.
+ * @author Saed
  */
 public class TestPropertyDAO {
     public static void main(String[]args){

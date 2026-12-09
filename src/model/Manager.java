@@ -5,8 +5,8 @@
 package model;
 
 /**
- *
- * @author pc-world
+ * يمثل مدير المكتب. يورث من User.
+ * @author Saed
  */
 public class Manager extends User{
     private String department;

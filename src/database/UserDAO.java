@@ -11,8 +11,9 @@ import java.util.List;
 import model.User;
 
 /**
- *
- * @author pc-world
+ * عمليات قاعدة البيانات على جدول المستخدمين (users):
+ * إضافة الوكلاء، عرضهم، تعديلهم، وحذفهم.
+ * @author Saed
  */
 public class UserDAO {
     public void save(User user, String role) {

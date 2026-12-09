@@ -5,8 +5,8 @@
 package database;
 import model.Contract;
 /**
- *
- * @author pc-world
+ * كلاس تجربة للتأكد أن ContractDAO يخدم صح مع قاعدة البيانات.
+ * @author Saed
  */
 public class TestContractDAO {
     public static void main(String[] args) {

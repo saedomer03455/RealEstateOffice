@@ -5,8 +5,8 @@
 package database;
 import model.Viewing;
 /**
- *
- * @author pc-world
+ * كلاس تجربة للتأكد أن ViewingDAO يخدم صح مع قاعدة البيانات.
+ * @author Saed
  */
 public class TestViewingDAO {
     public static void main(String[] args) {

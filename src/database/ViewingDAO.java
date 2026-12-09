@@ -11,8 +11,9 @@ import java.util.List;
 import model.Viewing;
 
 /**
- *
- * @author pc-world
+ * عمليات قاعدة البيانات على جدول المعاينات (viewings):
+ * إضافة، عرض، تعديل، حذف.
+ * @author Saed
  */
 public class ViewingDAO {
     public void save(Viewing viewing) {

@@ -5,8 +5,8 @@
 package model;
 
 /**
- *
- * @author pc-world
+ * يمثل العميل (بائع، مشتري، مستأجر، مؤجر). يورث من User.
+ * @author Saed
  */
 public class Client extends User {
     private String clientType;

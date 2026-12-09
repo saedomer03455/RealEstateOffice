@@ -5,8 +5,8 @@
 package database;
 
 /**
- *
- * @author pc-world
+ * كلاس تجربة للتأكد أن الاتصال بقاعدة البيانات يخدم صح.
+ * @author Saed
  */
 public class TestConnection {
     public static void main(String []args){

@@ -6,8 +6,8 @@ package database;
 import model.Client;
 import java.util.List;
 /**
- *
- * @author pc-world
+ * كلاس تجربة للتأكد أن ClientDAO يخدم صح مع قاعدة البيانات.
+ * @author Saed
  */
 public class TestClientbDAO {
     public static void main(String[]args){

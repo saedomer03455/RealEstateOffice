@@ -5,8 +5,9 @@
 package model;
 
 /**
- *
- * @author pc-world
+ * يمثل عقد بيع أو إيجار، فيه المبلغ والعمولة.
+ * يطبّق الواجهة Reportable.
+ * @author Saed
  */
 public class Contract implements Reportable {
     private int contractId;

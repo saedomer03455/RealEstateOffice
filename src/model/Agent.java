@@ -5,8 +5,9 @@
 package model;
 
 /**
- *
- * @author pc-world
+ * يمثل الوكيل العقاري اللي يتابع العقارات والمعاينات والعقود.
+ * يورث من User.
+ * @author Saed
  */
 public class Agent extends User{
     private String licenseNumber;

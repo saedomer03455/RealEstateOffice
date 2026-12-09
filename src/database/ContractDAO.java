@@ -11,8 +11,9 @@ import java.util.List;
 import model.Contract;
 
 /**
- *
- * @author pc-world
+ * عمليات قاعدة البيانات على جدول العقود (contracts):
+ * إضافة، عرض، تعديل، حذف.
+ * @author Saed
  */
 public class ContractDAO {
     

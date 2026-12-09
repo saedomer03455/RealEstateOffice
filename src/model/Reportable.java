@@ -3,10 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
 package model;
-
 /**
- *
- * @author pc-world
+ * واجهة لأي عنصر يقدر يعطي ملخص في سطر واحد.
+ * @author Saed
  */
 public interface Reportable {
     String getSummary();
